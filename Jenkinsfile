@@ -43,4 +43,10 @@ pipeline {
             }
         }
     }
+    post {
+            always {
+                mail to: 'ezeoguifunanya1@gmail.com',
+                    subject: "Completed Pipeline: ${currentBuild.fullDisplayName}",
+                    body: "Your build completed, please check: ${env.BUILD_URL}"
+            }
 }
